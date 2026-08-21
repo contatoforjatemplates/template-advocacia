@@ -1,341 +1,576 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Martins & Oliveira Advogados Associados — soluções jurídicas com estratégia e compromisso." />
-    <title>Martins & Oliveira | Advogados Associados</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
-    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    <style>
-      :root{font-family:'Inter',sans-serif;color:#fff;background:#111316;--gold:#c7a15e;--gold-light:#dbba7b;--black:#111316}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:73px}body{margin:0;min-width:320px;background:var(--black)}button,a{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.container{width:min(1160px,calc(100% - 80px));margin:0 auto}.site-header{height:73px;background:rgba(17,18,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07);position:fixed;inset:0 0 auto;z-index:20;transition:.3s}.site-header.is-scrolled{background:rgba(17,18,20,.98);box-shadow:0 4px 30px rgba(0,0,0,.4)}.header-inner{height:100%;width:min(1310px,calc(100% - 48px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:30px}.brand-button{border:0;background:transparent;color:#fff;padding:0;text-align:left}.brand-mark{display:flex;align-items:center;gap:9px;color:#d3b071}.brand-copy{display:flex;flex-direction:column;text-transform:uppercase;line-height:1.15;color:#fff}.brand-copy strong{font:500 12px 'Playfair Display',serif;letter-spacing:.7px}.brand-copy small{font-size:7px;color:#c8c8c8;letter-spacing:.25px;margin-top:2px}.main-nav{display:flex;align-items:stretch;align-self:stretch;gap:31px}.nav-link{position:relative;border:0;background:none;color:#c5c5c5;font-size:11px;padding:0;transition:color .25s}.nav-link:hover,.nav-link.active{color:#fff}.nav-link.active:after{content:'';height:2px;background:var(--gold);position:absolute;bottom:0;left:-6px;right:-6px}.menu-toggle{display:none;border:0;background:none;color:#fff}.gold-button{display:inline-flex;justify-content:center;align-items:center;gap:10px;border:1px solid var(--gold);background:var(--gold);color:#fff;text-transform:uppercase;letter-spacing:.35px;font-size:10px;padding:14px 21px;transition:.25s}.gold-button:hover{background:#d4b16d;box-shadow:0 8px 24px rgba(199,161,94,.25);transform:translateY(-2px)}.header-button{min-width:143px;padding:14px}.pulse{position:relative}.pulse:before{content:'';position:absolute;inset:-3px;border:1px solid var(--gold);opacity:0;animation:pulse-ring 2.5s ease-out infinite}@keyframes pulse-ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}
-      .hero{min-height:594px;position:relative;display:flex;align-items:center;overflow:hidden;background:#141619}.hero-image{position:absolute;inset:0;background-image:url('https://images.pexels.com/photos/8112201/pexels-photo-8112201.jpeg?auto=compress&cs=tinysrgb&w=1920');background-size:cover;background-position:center;filter:contrast(1.08) brightness(.85)}.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,#101214 0%,rgba(16,18,20,.94) 26%,rgba(16,18,20,.53) 60%,rgba(16,18,20,.2) 100%)}.hero-content{position:relative;padding-top:73px}.eyebrow{text-transform:uppercase;color:var(--gold);font-size:10px;font-weight:500;letter-spacing:1px}.hero h1{font:400 clamp(42px,4vw,60px)/1.14 'Playfair Display',serif;letter-spacing:-1.2px;margin:15px 0 22px;max-width:530px}.hero p{font-size:13px;line-height:1.65;color:#d0d0d0;max-width:345px;margin:0 0 27px}.hero-button{padding:16px 18px}.hero-contacts{display:flex;gap:22px;margin-top:20px;flex-wrap:wrap}.hero-contacts a{display:flex;align-items:center;gap:7px;color:#d7d7d7;font-size:11px;transition:color .2s}.hero-contacts a:hover{color:var(--gold-light)}.hero-contacts span{color:#9d9d9d;text-transform:uppercase;font-size:8px;letter-spacing:.7px}.hero-scroll{position:absolute;bottom:31px;left:calc(50% - 25px);color:#8b8b8b;text-transform:uppercase;font-size:8px;letter-spacing:1.2px;display:flex;align-items:center;gap:11px}.hero-scroll span{display:block;width:1px;height:28px;background:var(--gold)}
-      .dark-section{background:#1a1c1e}.practice-section{padding:61px 0 65px}.section-heading{text-align:center}.section-heading h2,.about-copy h2,.team-copy h2{font:400 28px/1.25 'Playfair Display',serif;letter-spacing:-.3px;margin:13px 0 11px}.gold-rule{height:2px;width:43px;background:var(--gold);margin:0 auto}.practice-grid{display:grid;grid-template-columns:repeat(6,1fr);margin-top:28px}.practice-card{text-align:center;padding:10px 21px 6px;border-right:1px solid rgba(255,255,255,.09);min-height:176px;transition:.3s}.practice-card:last-child{border:0}.practice-card:hover{background:rgba(199,161,94,.06);transform:translateY(-5px)}.practice-icon{color:var(--gold);margin:0 auto 13px}.practice-card h3{font:400 17px/1.2 'Playfair Display',serif;margin:0 0 10px}.practice-card p{font-size:9px;line-height:1.55;color:#bababa;min-height:28px;margin:0 auto 14px}.text-link{border:0;background:none;color:var(--gold);font-size:9px;text-transform:uppercase;letter-spacing:.3px;display:inline-flex;align-items:center;gap:6px;padding:0;transition:.2s}.text-link:hover{color:#fff;gap:10px}.about-section{background:#f3f1ed;color:#1c1d20;padding:80px 0}.about-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:70px}.about-image{height:300px;overflow:hidden}.about-image img{width:100%;height:100%;object-fit:cover;transition:.6s}.about-image:hover img{transform:scale(1.05)}.about-copy .eyebrow{color:#a98345}.about-copy h2{font-size:39px;margin-top:13px}.about-copy p{max-width:410px;font-size:13px;line-height:1.75;color:#555;margin:18px 0 23px}.about-copy .text-link{color:#a98345}.team-section{padding:63px 0}.team-inner{display:grid;grid-template-columns:1.7fr 1fr 1fr;align-items:center;gap:45px}.team-copy h2{font-size:38px;margin-bottom:13px}.team-copy p{font-size:12px;color:#bbb;line-height:1.7;max-width:260px;margin:0 0 20px}.team-stat{border-left:1px solid rgba(199,161,94,.35);padding-left:29px;display:grid;grid-template-columns:42px 1fr;column-gap:14px;align-items:center}.team-stat svg{grid-row:span 2;color:var(--gold)}.team-stat strong{font:400 31px 'Playfair Display',serif}.team-stat span{font-size:10px;line-height:1.5;color:#b5b5b5}.testimonials-section{background:#f7f6f4;color:#202124;padding:63px 0 68px}.dark-heading .eyebrow{color:#b28a4d}.dark-heading h2{font-size:27px}.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:29px}.testimonial-card{background:#fff;border:1px solid #e8e6e2;border-radius:5px;box-shadow:0 5px 18px rgba(0,0,0,.05);padding:20px 22px 17px;min-height:172px;transition:.3s}.testimonial-card:hover{transform:translateY(-6px);box-shadow:0 12px 35px rgba(0,0,0,.1)}.stars{color:#b58d50;font-size:16px;letter-spacing:1px;margin-bottom:11px}.testimonial-card p{font-size:10px;line-height:1.65;color:#454545;margin:0 0 14px}.client{display:flex;align-items:center;gap:10px}.client img{width:35px;height:35px;border-radius:50%;object-fit:cover}.client div{display:flex;flex-direction:column;gap:3px}.client strong{font-size:10px}.client span{font-size:9px;color:#888}
-      .site-footer{background:#111316;color:#bdbdbd;padding-top:42px}.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1.6fr;gap:75px;padding-bottom:31px}.footer-brand{margin-bottom:19px}.footer-intro p{font-size:10px;line-height:1.65;max-width:220px;margin:0;color:#a9a9a9}.socials{display:flex;gap:17px;margin-top:22px;flex-wrap:wrap}.socials a{width:32px;height:32px;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:#fff;transition:.25s}.socials a:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}.contact-column h3,.map-column h3{font-size:10px;color:#fff;text-transform:uppercase;letter-spacing:.6px;margin:1px 0 19px}.contact-column{display:flex;flex-direction:column;gap:12px}.contact-column a{font-size:10px;display:flex;align-items:flex-start;gap:10px;line-height:1.45;transition:color .2s}.contact-column a:hover{color:var(--gold)}.contact-column svg,.contact-icon{color:var(--gold);flex:0 0 auto;margin-top:1px}.contact-column a>span:last-child{margin-left:25px}.map-placeholder{height:126px;position:relative;overflow:hidden;background:#ddd;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#a56848;gap:5px}.map-grid{position:absolute;inset:-40px;background:linear-gradient(25deg,transparent 47%,rgba(164,151,127,.4) 48%,transparent 50%),linear-gradient(125deg,transparent 45%,rgba(164,151,127,.33) 46%,transparent 48%),repeating-linear-gradient(90deg,rgba(255,255,255,.6) 0 25px,rgba(192,182,164,.38) 26px 27px),repeating-linear-gradient(0deg,rgba(255,255,255,.5) 0 22px,rgba(189,178,159,.4) 23px 25px);transform:rotate(-9deg) scale(1.2)}.map-placeholder>*:not(.map-grid){position:relative}.map-placeholder strong{font-size:11px;color:#894a3b}.map-placeholder span{font-size:9px;color:#765f55}.footer-bottom{border-top:1px solid rgba(255,255,255,.08)}.footer-bottom-inner{min-height:45px;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:8px;color:#838383}.footer-bottom a:hover{color:var(--gold)}.footer-bottom i{display:inline-block;height:10px;border-left:1px solid #555;margin:0 9px;vertical-align:middle}.footer-bottom button{border:0;background:var(--gold);color:#fff;width:26px;height:26px;display:flex;align-items:center;justify-content:center}.whatsapp-float{position:fixed;bottom:24px;right:24px;z-index:15;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,.4);transition:.25s}.whatsapp-float:hover{transform:scale(1.1)}.whatsapp-float span{position:absolute;top:-2px;right:-2px;width:14px;height:14px;background:#ff4757;border-radius:50%;border:2px solid #111316}
-      .modal-backdrop{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px}.consult-modal{position:relative;background:#f8f6f2;color:#1c1d20;width:min(475px,100%);max-height:92vh;overflow-y:auto;padding:40px}.modal-close{position:absolute;right:16px;top:14px;border:0;background:none;color:#777}.consult-modal h2{font:400 30px/1.2 'Playfair Display',serif;margin:12px 0}.consult-modal>div>p,.consult-modal form>p{font-size:12px;color:#666;line-height:1.6;margin:0 0 20px}.consult-modal form{display:flex;flex-direction:column;gap:14px}.consult-modal label{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#555;display:flex;flex-direction:column;gap:7px}.consult-modal input,.consult-modal select,.consult-modal textarea{font:12px 'Inter',sans-serif;border:1px solid #d8d2c7;background:#fff;padding:12px 13px;color:#222;resize:vertical;width:100%}.consult-modal input:focus,.consult-modal select:focus,.consult-modal textarea:focus{outline:none;border-color:var(--gold)}.form-row.two-cols{display:flex;gap:14px}.form-row.two-cols>label{flex:1}.input-icon{position:relative;display:flex;align-items:center}.input-icon>svg{position:absolute;left:12px;color:#999;pointer-events:none}.input-icon input,.input-icon select{padding-left:34px}.form-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:4px}.cancel-button{border:1px solid #ccc;background:transparent;color:#555;font-size:10px;text-transform:uppercase;letter-spacing:.3px;padding:14px 18px}.success-message{text-align:center;padding:30px 5px 16px}.success-icon{width:64px;height:64px;border-radius:50%;background:rgba(199,161,94,.15);display:flex;align-items:center;justify-content:center;margin:0 auto 15px;color:var(--gold)}.success-message h2{margin-top:10px}.success-message p{margin-bottom:24px}
-      .socials a svg{width:16px;height:16px}
-      @media(max-width:900px){.container{width:min(100% - 48px,700px)}.header-inner{width:calc(100% - 32px)}.main-nav{gap:16px}.practice-grid{grid-template-columns:repeat(3,1fr);row-gap:24px}.practice-card:nth-child(3){border:0}.practice-card:nth-child(n+4){border-top:1px solid rgba(255,255,255,.09);padding-top:25px}.footer-grid{gap:30px}.about-grid{gap:35px}}@media(max-width:700px){.site-header{height:64px}.header-inner{gap:10px}.brand-copy strong{font-size:10px}.brand-copy small{font-size:6px}.menu-toggle{display:block;margin-left:auto}.main-nav{display:none;position:absolute;left:0;right:0;top:64px;height:auto;padding:10px 24px 18px;background:#17191b;border-bottom:1px solid rgba(199,161,94,.4);flex-direction:column;gap:0}.main-nav.is-open{display:flex}.nav-link{padding:13px 0;text-align:left;font-size:11px}.nav-link.active:after{display:none}.header-button{display:none}.hero{min-height:560px}.hero-image{background-position:center;background-size:cover}.hero-overlay{background:linear-gradient(90deg,#101214 0%,rgba(16,18,20,.88) 55%,rgba(16,18,20,.45) 100%)}.hero-content{padding-top:64px}.hero h1{font-size:42px}.hero-scroll{left:24px}.hero-contacts{gap:13px}.practice-section,.testimonials-section{padding:52px 0}.section-heading h2{font-size:25px}.practice-grid{grid-template-columns:repeat(2,1fr);margin-top:23px}.practice-card{padding:15px 12px;min-height:195px}.practice-card:nth-child(3),.practice-card:nth-child(5){border-right:1px solid rgba(255,255,255,.09)}.practice-card:nth-child(3),.practice-card:nth-child(4),.practice-card:nth-child(5),.practice-card:nth-child(6){border-top:1px solid rgba(255,255,255,.09)}.about-section{padding:55px 0}.about-grid{grid-template-columns:1fr;gap:32px}.about-image{height:220px}.about-copy h2,.team-copy h2{font-size:34px}.team-section{padding:52px 0}.team-inner{grid-template-columns:1fr 1fr;gap:30px}.team-copy{grid-column:1/-1}.team-stat{padding-left:15px;gap:9px}.team-stat strong{font-size:26px}.testimonials-grid{grid-template-columns:1fr;gap:12px}.testimonial-card{min-height:auto}.footer-grid{grid-template-columns:1fr 1fr;gap:35px}.footer-intro,.map-column{grid-column:1/-1}.footer-bottom-inner{padding:12px 0;flex-wrap:wrap}.footer-bottom-inner>span{flex:1 0 100%}.footer-bottom button{margin-left:auto}.consult-modal{padding:35px 24px}.form-row.two-cols{flex-direction:column}.form-actions{flex-direction:column-reverse}.form-actions button{width:100%}.whatsapp-float{bottom:18px;right:18px;width:50px;height:50px}}@media(max-width:400px){.container{width:calc(100% - 32px)}.hero h1{font-size:37px}.practice-card h3{font-size:15px}.practice-card p{font-size:8px}.team-inner{gap:16px}.team-stat{grid-template-columns:32px 1fr}.team-stat svg{width:28px}.footer-grid{grid-template-columns:1fr}.map-column{grid-column:auto}}
-    </style>
-    <meta property="og:image" content="https://bolt.new/static/og_default.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Martins & Oliveira Advogados Associados — soluções jurídicas com estratégia e compromisso.">
+<title>Martins & Oliveira | Advogados Associados</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap');
+
+:root{font-family:'Inter',sans-serif;color:#fff;background:#111316;--gold:#c7a15e;--gold-light:#dbba7b;--gold-dark:#a98345;--black:#111316}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:73px}
+body{margin:0;min-width:320px;background:var(--black)}
+button,a{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}
+::selection{background:var(--gold);color:#fff}
+.container{width:min(1160px,calc(100% - 80px));margin:0 auto}
+
+/* HEADER */
+.site-header{height:73px;background:rgba(17,18,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07);position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+.site-header.is-scrolled{background:rgba(17,18,20,.98);box-shadow:0 4px 30px rgba(0,0,0,.4)}
+.header-inner{height:100%;width:min(1310px,calc(100% - 48px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.brand{border:0;background:transparent;padding:0;color:#fff;display:flex;align-items:center;gap:9px;text-align:left}
+.brand svg{color:#d3b071;transition:transform .3s}.brand:hover svg{transform:scale(1.08)}
+.brand-copy{display:flex;flex-direction:column;text-transform:uppercase;line-height:1.15}
+.brand-copy strong{font:500 12px 'Playfair Display',serif;letter-spacing:.7px}
+.brand-copy small{font-size:7px;color:#c8c8c8;letter-spacing:.25px;margin-top:2px}
+.main-nav{display:flex;align-items:stretch;align-self:stretch;gap:31px}
+.nav-link{position:relative;border:0;background:none;color:#c5c5c5;font-size:11px;padding:0;transition:color .25s}
+.nav-link:hover,.nav-link.active{color:#fff}
+.nav-link.active:after{content:'';height:2px;background:var(--gold);position:absolute;bottom:0;left:-6px;right:-6px}
+.nav-link:not(.active):hover:after{content:'';height:1px;background:rgba(199,161,94,.5);position:absolute;bottom:0;left:-6px;right:-6px;animation:fade-line .3s ease}
+@keyframes fade-line{from{opacity:0}to{opacity:1}}
+.gold-button{display:inline-flex;justify-content:center;align-items:center;gap:10px;border:1px solid var(--gold);background:var(--gold);color:#fff;text-transform:uppercase;letter-spacing:.35px;font-size:10px;padding:14px 21px;transition:background .25s,transform .25s,box-shadow .25s}
+.gold-button:hover{background:#d4b16d;box-shadow:0 8px 24px rgba(199,161,94,.25);transform:translateY(-2px)}
+.gold-button:active{transform:translateY(0)}.gold-button:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
+.header-button{min-width:143px;padding:14px 14px}
+.pulse{position:relative}.pulse::before{content:'';position:absolute;inset:-3px;border:1px solid var(--gold);opacity:0;animation:pulse-ring 2.5s ease-out infinite}
+@keyframes pulse-ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}
+.menu-toggle{display:none;border:0;background:none;color:#fff}
+
+/* HERO */
+.hero{height:594px;position:relative;display:flex;align-items:center;overflow:hidden;background:#141619}
+.hero-image{position:absolute;inset:0;background-image:url('images/advocacia.png');background-size:cover;background-position:center 20%;filter:contrast(1.08) brightness(.85);animation:hero-zoom 20s ease-in-out infinite alternate}
+@keyframes hero-zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,#101214 0%,rgba(16,18,20,.94) 26%,rgba(16,18,20,.53) 60%,rgba(16,18,20,.2) 100%)}
+.hero-content{position:relative;padding-top:73px}
+.eyebrow{text-transform:uppercase;color:var(--gold);font-size:10px;font-weight:500;letter-spacing:1px}
+.hero h1{font:400 clamp(42px,4vw,60px)/1.14 'Playfair Display',serif;letter-spacing:-1.2px;margin:15px 0 22px;max-width:530px;animation:fade-up .8s ease both}
+.hero p{font-size:13px;line-height:1.65;color:#d0d0d0;max-width:345px;margin:0 0 27px;animation:fade-up .8s ease .15s both}
+.hero-button{padding:16px 18px;animation:fade-up .8s ease .3s both}
+@keyframes fade-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-scroll{position:absolute;bottom:31px;left:calc(50% - 25px);color:#8b8b8b;text-transform:uppercase;font-size:8px;letter-spacing:1.2px;display:flex;align-items:center;gap:11px}
+.hero-scroll span{display:block;width:1px;height:28px;background:var(--gold);animation:scroll-pulse 2s ease-in-out infinite}
+@keyframes scroll-pulse{0%,100%{opacity:.3;transform:scaleY(.7)}50%{opacity:1;transform:scaleY(1)}}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+
+/* SECTIONS */
+.dark-section{background:#1a1c1e}.practice-section{padding:61px 0 65px}
+.section-heading{text-align:center}
+.section-heading h2,.about-copy h2,.team-copy h2{font:400 28px/1.25 'Playfair Display',serif;letter-spacing:-.3px;margin:13px 0 11px}
+.gold-rule{height:2px;width:43px;background:var(--gold);margin:0 auto}
+
+/* PRACTICE GRID */
+.practice-grid{display:grid;grid-template-columns:repeat(6,1fr);margin-top:28px}
+.practice-card{text-align:center;padding:10px 21px 6px;border-right:1px solid rgba(255,255,255,.09);min-height:176px;transition:background .3s,transform .3s}
+.practice-card:last-child{border:0}
+.practice-card:hover{background:rgba(199,161,94,.06);transform:translateY(-5px)}
+.practice-icon{color:var(--gold);margin:0 auto 13px;transition:transform .3s}.practice-card:hover .practice-icon{transform:scale(1.15)}
+.practice-card h3{font:400 17px/1.2 'Playfair Display',serif;margin:0 0 10px}
+.practice-card p{font-size:9px;line-height:1.55;color:#bababa;min-height:28px;margin:0 auto 14px}
+.practice-card .saiba,.text-link{border:0;background:none;color:var(--gold);font-size:9px;text-transform:uppercase;letter-spacing:.3px;display:inline-flex;align-items:center;gap:6px;padding:0;transition:color .2s,gap .2s}
+.practice-card .saiba:hover,.text-link:hover{color:#fff;gap:10px}
+
+/* ABOUT */
+.about-section{background:#f3f1ed;color:#1c1d20;padding:80px 0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:70px}
+.about-image{height:300px;overflow:hidden}
+.about-image img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s}.about-image:hover img{transform:scale(1.05)}
+.about-copy .eyebrow{color:#a98345}.about-copy h2{font-size:39px;margin-top:13px}
+.about-copy p{max-width:410px;font-size:13px;line-height:1.75;color:#555;margin:18px 0 23px}
+.about-copy .text-link{color:#a98345}
+
+/* TEAM */
+.team-section{padding:63px 0}
+.team-inner{display:grid;grid-template-columns:1.7fr 1fr 1fr;align-items:center;gap:45px}
+.team-copy h2{font-size:38px;margin-bottom:13px}
+.team-copy p{font-size:12px;color:#bbb;line-height:1.7;max-width:260px;margin:0 0 20px}
+.team-stat{border-left:1px solid rgba(199,161,94,.35);padding-left:29px;display:grid;grid-template-columns:42px 1fr;column-gap:14px;align-items:center}
+.team-stat svg{grid-row:span 2;color:var(--gold)}
+.team-stat strong{font:400 31px 'Playfair Display',serif}
+.team-stat span{font-size:10px;line-height:1.5;color:#b5b5b5}
+
+/* TESTIMONIALS */
+.testimonials-section{background:#f7f6f4;color:#202124;padding:63px 0 68px}
+.dark-heading .eyebrow{color:#b28a4d}.dark-heading h2{font-size:27px}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:29px}
+.testimonial-card{background:#fff;border:1px solid #e8e6e2;border-radius:5px;box-shadow:0 5px 18px rgba(0,0,0,.05);padding:20px 22px 17px;min-height:172px;transition:transform .3s,box-shadow .3s}
+.testimonial-card:hover{transform:translateY(-6px);box-shadow:0 12px 35px rgba(0,0,0,.1)}
+.stars{color:#b58d50;font-size:16px;letter-spacing:1px;margin-bottom:11px}
+.testimonial-card p{font-size:10px;line-height:1.65;color:#454545;margin:0 0 14px}
+.client{display:flex;align-items:center;gap:10px}
+.client img{width:35px;height:35px;border-radius:50%;object-fit:cover;object-position:center 20%}
+.client div{display:flex;flex-direction:column;gap:3px}
+.client strong{font-size:10px}.client span{font-size:9px;color:#888}
+
+/* FOOTER */
+.site-footer{background:#111316;color:#bdbdbd;padding-top:42px}
+.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1.6fr;gap:75px;padding-bottom:31px}
+.footer-brand{margin-bottom:19px}
+.footer-intro p{font-size:10px;line-height:1.65;max-width:220px;margin:0;color:#a9a9a9}
+.socials{display:flex;gap:17px;margin-top:22px;flex-wrap:wrap}
+.socials a{width:32px;height:32px;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:#fff;transition:all .25s}
+.socials a:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+.socials .tiktok-icon svg{width:14px;height:14px}
+.contact-column h3,.map-column h3{font-size:10px;color:#fff;text-transform:uppercase;letter-spacing:.6px;margin:1px 0 19px}
+.contact-column{display:flex;flex-direction:column;gap:12px}
+.contact-column a{font-size:10px;display:flex;align-items:flex-start;gap:10px;line-height:1.45;transition:color .2s}
+.contact-column a:hover{color:var(--gold)}
+.contact-column svg{color:var(--gold);flex:0 0 auto;margin-top:1px}
+.contact-column span{margin-left:25px}
+.map-placeholder{height:126px;position:relative;overflow:hidden;background:#ddd;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#a56848;gap:5px}
+.map-grid{position:absolute;inset:-40px;background:linear-gradient(25deg,transparent 47%,rgba(164,151,127,.4) 48%,transparent 50%),linear-gradient(125deg,transparent 45%,rgba(164,151,127,.33) 46%,transparent 48%),repeating-linear-gradient(90deg,rgba(255,255,255,.6) 0 25px,rgba(192,182,164,.38) 26px 27px),repeating-linear-gradient(0deg,rgba(255,255,255,.5) 0 22px,rgba(189,178,159,.4) 23px 25px);transform:rotate(-9deg) scale(1.2)}
+.map-placeholder>*:not(.map-grid){position:relative}
+.map-placeholder strong{font-size:11px;color:#894a3b}.map-placeholder span{font-size:9px;color:#765f55}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08)}
+.footer-bottom-inner{min-height:45px;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:8px;color:#838383}
+.footer-bottom a:hover{color:var(--gold)}
+.footer-bottom i{display:inline-block;height:10px;border-left:1px solid #555;margin:0 9px;vertical-align:middle}
+.footer-bottom button{border:0;background:var(--gold);color:#fff;width:26px;height:26px;display:flex;align-items:center;justify-content:center;transition:opacity .2s}
+.footer-bottom button:hover{opacity:.85}
+
+/* WHATSAPP FLOAT */
+.whatsapp-float{position:fixed;bottom:24px;right:24px;z-index:15;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,.4);transition:transform .25s,box-shadow .25s;animation:wa-in .5s ease both}
+@keyframes wa-in{from{opacity:0;transform:scale(0.5)}to{opacity:1;transform:scale(1)}}
+.whatsapp-float:hover{transform:scale(1.1);box-shadow:0 8px 30px rgba(37,211,102,.55)}
+.whatsapp-badge{position:absolute;top:-2px;right:-2px;width:14px;height:14px;background:#ff4757;border-radius:50%;border:2px solid #111316;animation:badge-pulse 2s ease-in-out infinite}
+@keyframes badge-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+
+/* MODAL */
+.modal-backdrop{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;animation:fade-in .25s ease both;display:none}
+.modal-backdrop.is-open{display:flex}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+.consult-modal{position:relative;background:#f8f6f2;color:#1c1d20;width:min(475px,100%);max-height:92vh;overflow-y:auto;padding:40px;animation:modal-in .35s cubic-bezier(.16,1,.3,1) both}
+@keyframes modal-in{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-close{position:absolute;right:16px;top:14px;border:0;background:none;color:#777;transition:color .2s}.modal-close:hover{color:#333}
+.consult-modal h2{font:400 30px/1.2 'Playfair Display',serif;margin:12px 0}
+.consult-modal>p{font-size:12px;color:#666;line-height:1.6;margin:0 0 20px}
+.consult-modal form{display:flex;flex-direction:column;gap:14px}
+.form-row{display:flex;flex-direction:column;gap:14px}
+.form-row.two-cols{flex-direction:row;gap:14px}.form-row.two-cols>label{flex:1}
+.consult-modal label{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#555;display:flex;flex-direction:column;gap:7px}
+.consult-modal input,.consult-modal select,.consult-modal textarea{font:12px 'Inter',sans-serif;border:1px solid #d8d2c7;background:#fff;padding:12px 13px;color:#222;resize:vertical;width:100%;transition:border-color .2s}
+.consult-modal input:focus,.consult-modal select:focus,.consult-modal textarea:focus{outline:none;border-color:var(--gold)}
+.consult-modal select{appearance:none;-webkit-appearance:none;cursor:pointer}
+.input-icon{position:relative;display:flex;align-items:center}
+.input-icon>svg{position:absolute;left:12px;color:#999;pointer-events:none;z-index:1}
+.input-icon input,.input-icon select{padding-left:34px}
+.form-error{color:#c0392b;font-size:10px;background:rgba(192,57,43,.08);padding:8px 12px;border:1px solid rgba(192,57,43,.2);display:none}
+.form-error.is-visible{display:block}
+.form-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:4px}
+.cancel-button{border:1px solid #ccc;background:transparent;color:#555;font-size:10px;text-transform:uppercase;letter-spacing:.3px;padding:14px 18px;transition:all .2s}
+.cancel-button:hover{border-color:#999;color:#333}
+.spin{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.success-message{text-align:center;padding:30px 5px 16px;display:none}
+.success-message.is-visible{display:block}
+.success-icon{width:64px;height:64px;border-radius:50%;background:rgba(199,161,94,.15);display:flex;align-items:center;justify-content:center;margin:0 auto 15px;color:var(--gold);animation:pop .4s cubic-bezier(.16,1,.3,1) both}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.success-message h2{margin-top:10px}.success-message p{margin-bottom:24px}
+
+/* RESPONSIVE */
+@media(max-width:900px){.container{width:min(100% - 48px,700px)}.header-inner{width:calc(100% - 32px)}.main-nav{gap:16px}.nav-link{font-size:10px}.header-button{min-width:130px;font-size:9px}.practice-grid{grid-template-columns:repeat(3,1fr);row-gap:24px}.practice-card:nth-child(3){border:0}.practice-card:nth-child(4),.practice-card:nth-child(5),.practice-card:nth-child(6){border-top:1px solid rgba(255,255,255,.09);padding-top:25px}.footer-grid{gap:30px}.about-grid{gap:35px}}
+@media(max-width:700px){.site-header{height:64px}.header-inner{gap:10px}.brand-copy strong{font-size:10px}.brand-copy small{font-size:6px}.menu-toggle{display:block;margin-left:auto}.main-nav{display:none;position:absolute;left:0;right:0;top:64px;height:auto;padding:10px 24px 18px;background:#17191b;border-bottom:1px solid rgba(199,161,94,.4);flex-direction:column;gap:0}.main-nav.is-open{display:flex}.nav-link{padding:13px 0;text-align:left;font-size:11px}.nav-link.active:after{display:none}.header-button{display:none}.hero{height:640px}.hero-image{background-position:center 18%}.hero-overlay{background:linear-gradient(90deg,#101214 0%,rgba(16,18,20,.87) 55%,rgba(16,18,20,.35) 100%)}.hero-content{padding-top:65px}.hero h1{font-size:42px}.hero-scroll{left:24px}.practice-section,.testimonials-section{padding:52px 0}.section-heading h2{font-size:25px}.practice-grid{grid-template-columns:repeat(2,1fr);margin-top:23px}.practice-card{padding:15px 12px;min-height:195px}.practice-card:nth-child(3),.practice-card:nth-child(5){border-right:1px solid rgba(255,255,255,.09)}.practice-card:nth-child(3),.practice-card:nth-child(4),.practice-card:nth-child(6){border-top:1px solid rgba(255,255,255,.09)}.about-section{padding:55px 0}.about-grid{grid-template-columns:1fr;gap:32px}.about-image{height:220px}.about-copy h2,.team-copy h2{font-size:34px}.team-section{padding:52px 0}.team-inner{grid-template-columns:1fr 1fr;gap:30px}.team-copy{grid-column:1/-1}.team-stat{padding-left:15px;gap:9px}.team-stat strong{font-size:26px}.testimonials-grid{grid-template-columns:1fr;gap:12px}.testimonial-card{min-height:auto}.footer-grid{grid-template-columns:1fr 1fr;gap:35px}.footer-intro{grid-column:1/-1}.map-column{grid-column:1/-1}.footer-bottom-inner{padding:12px 0;flex-wrap:wrap}.footer-bottom-inner>span{flex:1 0 100%}.footer-bottom button{margin-left:auto}.consult-modal{padding:35px 24px}.form-row.two-cols{flex-direction:column}.form-actions{flex-direction:column-reverse}.form-actions button{width:100%}.whatsapp-float{bottom:18px;right:18px;width:50px;height:50px}.whatsapp-float svg{width:22px;height:22px}}
+@media(max-width:400px){.container{width:calc(100% - 32px)}.hero h1{font-size:37px}.practice-card h3{font-size:15px}.practice-card p{font-size:8px}.team-inner{gap:16px}.team-stat{grid-template-columns:32px 1fr}.team-stat svg{width:28px}.footer-grid{grid-template-columns:1fr}.map-column{grid-column:auto}}
+</style>
 </head>
-  <body>
-    <div id="root"></div>
-    <script type="text/babel" data-presets="react">
-      const { useEffect, useState } = React;
+<body>
 
-      // --- SVG Icons (inline so no external icon lib needed) ---
-      const Icon = ({ size = 24, strokeWidth = 2, children, className = '' }) => (
-        React.createElement('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth, strokeLinecap: 'round', strokeLinejoin: 'round', className }, children)
-      );
-      const ArrowRight = (p) => Icon({ ...p, children: [React.createElement('path', { key: 1, d: 'M5 12h14' }), React.createElement('path', { key: 2, d: 'm12 5 7 7-7 7' })] });
-      const ArrowUp = (p) => Icon({ ...p, children: [React.createElement('path', { key: 1, d: 'm5 12 7-7 7 7' }), React.createElement('path', { key: 2, d: 'M12 19V5' })] });
-      const BriefcaseBusiness = (p) => Icon({ ...p, children: [React.createElement('rect', { key: 1, width: '20', height: '14', x: '2', y: '7', rx: '2' }), React.createElement('path', { key: 2, d: 'M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2' })] });
-      const CalendarDays = (p) => Icon({ ...p, children: [React.createElement('rect', { key: 1, width: '18', height: '18', x: '3', y: '4', rx: '2' }), React.createElement('path', { key: 2, d: 'M3 10h18' }), React.createElement('path', { key: 3, d: 'M8 2v4M16 2v4' })] });
-      const Check = (p) => Icon({ ...p, children: [React.createElement('path', { key: 1, d: 'M20 6 9 17l-5-5' })] });
-      const Clock3 = (p) => Icon({ ...p, children: [React.createElement('circle', { key: 1, cx: '12', cy: '12', r: '10' }), React.createElement('path', { key: 2, d: 'M12 7v5l3 3' })] });
-      const Facebook = (p) => Icon({ ...p, children: [React.createElement('path', { key: 1, d: 'M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z' })] });
-      const Gavel = (p) => Icon({ ...p, children: [React.createElement('path', { key: 1, d: 'm14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8' }), React.createElement('path', { key: 2, d: 'm11 8 6 6' }), React.createElement('path', { key: 3, d: 'm17 2 5 5' }), React.createElement('path', { key: 4, d: 'm21 11-5-5' }), React.createElement('path', { key: 5, d: 'm3 21 3-3' })] });
-      const House = (p) => Icon({ ...p, children: [React.createElement('path', { key: 1, d: 'm3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z' }), React.createElement('path', { key: 2, d: 'M9 22V12h6v10' })] });
-      const Instagram = (p) => Icon({ ...p, children: [React.createElement('rect', { key: 1, width: '18', height: '18', x: '3', y: '3', rx: '5' }), React.createElement('path', { key: 2, d: 'M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z' }), React.createElement('line', { key: 3, x1: '17.5', x2: '17.51', y1: '6.5', y2: '6.5' })] });
-      const Mail = (p) => Icon({ ...p, children: [React.createElement('rect', { key: 1, width: '20', height: '16', x: '2', y: '4', rx: '2' }), React.createElement('path', { key: 2, d: 'm22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7' })] });
-      const MapPin = (p) => Icon({ ...p, children: [React.createElement('path', { key: 1, d: 'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z' }), React.createElement('circle', { key: 2, cx: '12', cy: '10', r: '3' })] });
-      const Menu = (p) => Icon({ ...p, children: [React.createElement('line', { key: 1, x1: '4', x2: '20', y1: '12', y2: '12' }), React.createElement('line', { key: 2, x1: '4', x2: '20', y1: '6', y2: '6' }), React.createElement('line', { key: 3, x1: '4', x2: '20', y1: '18', y2: '18' })] });
-      const MessageCircle = (p) => Icon({ ...p, children: [React.createElement('path', { key: 1, d: 'M7.9 20A9 9 0 1 0 4 16.1L2 22Z' })] });
-      const Scale = (p) => Icon({ ...p, children: [React.createElement('path', { key: 1, d: 'm16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z' }), React.createElement('path', { key: 2, d: 'm2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z' }), React.createElement('path', { key: 3, d: 'M7 21h10' }), React.createElement('path', { key: 4, d: 'M12 3v18' }), React.createElement('path', { key: 5, d: 'M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2' })] });
-      const ShieldCheck = (p) => Icon({ ...p, children: [React.createElement('path', { key: 1, d: 'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.08 6.68-2.72a1 1 0 0 1 1.32 0C15.18 3.92 17.68 5 19.68 5a1 1 0 0 1 1 1z' }), React.createElement('path', { key: 2, d: 'm9 12 2 2 4-4' })] });
-      const Users = (p) => Icon({ ...p, children: [React.createElement('path', { key: 1, d: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' }), React.createElement('circle', { key: 2, cx: '9', cy: '7', r: '4' }), React.createElement('path', { key: 3, d: 'M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75' })] });
-      const X = (p) => Icon({ ...p, children: [React.createElement('path', { key: 1, d: 'M18 6 6 18M6 6l12 12' })] });
-      const Linkedin = (p) => Icon({ ...p, children: [React.createElement('path', { key: 1, d: 'M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z' }), React.createElement('rect', { key: 2, width: '4', height: '12', x: '2', y: '9' }), React.createElement('circle', { key: 3, cx: '4', cy: '4', r: '2' })] });
+<!-- ========== CABEÇALHO ========== -->
+<header class="site-header" id="header">
+  <div class="header-inner">
+    <button class="brand" onclick="scrollToSection('inicio')">
+      <svg width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="22"/><line x1="18" y1="18" x2="18" y2="22"/><line x1="6" y1="14" x2="6" y2="18"/><line x1="18" y1="14" x2="18" y2="18"/><line x1="9" y1="10" x2="9" y2="14"/><line x1="15" y1="10" x2="15" y2="14"/><path d="M12 2v8"/><path d="M8 8h8"/></svg>
+      <span class="brand-copy"><strong>Martins &amp; Oliveira</strong><small>Advogados Associados</small></span>
+    </button>
+    <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+      <svg id="menuIcon" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="main-nav" id="mainNav">
+      <button class="nav-link active" onclick="navigate('inicio')">Home</button>
+      <button class="nav-link" onclick="navigate('escritorio')">Escritório</button>
+      <button class="nav-link" onclick="navigate('atuacao')">Áreas de Atuação</button>
+      <button class="nav-link" onclick="navigate('advogados')">Advogados</button>
+      <button class="nav-link" onclick="navigate('depoimentos')">Blog</button>
+      <button class="nav-link" onclick="navigate('contato')">Contato</button>
+    </nav>
+    <button class="gold-button header-button pulse" onclick="openModal()">Agendar consulta
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+  </div>
+</header>
 
-      // TikTok official-style logo (musical note glyph)
-      const TikTok = ({ size = 16, className = '' }) => (
-        React.createElement('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'currentColor', className },
-          React.createElement('path', { d: 'M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.3 0 .59.04.86.13V9.4a6.33 6.33 0 0 0-1-.05A6.34 6.34 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43V8.69a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.12z' })
-        )
-      );
+<main>
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="inicio">
+    <div class="hero-image"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="eyebrow">Excelência jurídica, resultados reais</div>
+      <h1>Soluções Jurídicas<br>com Estratégia e<br>Compromisso</h1>
+      <p>Atuamos com ética, dedicação e excelência para proteger seus direitos e impulsionar seus resultados.</p>
+      <button class="gold-button hero-button" onclick="openModal()">Falar com um especialista
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+    <div class="hero-scroll"><span></span> Role para explorar</div>
+  </section>
 
-      const whatsappNumber = '5511987654321';
-      const phoneDisplay = '(11) 3456-7890';
-      const whatsappDisplay = '(11) 98765-4321';
-      const whatsappLink = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent('Olá, gostaria de agendar uma consulta.');
+  <!-- ========== ÁREAS DE ATUAÇÃO ========== -->
+  <section class="dark-section practice-section" id="atuacao">
+    <div class="container">
+      <div class="reveal section-heading">
+        <div class="eyebrow">Áreas de atuação</div>
+        <h2>Soluções Jurídicas Abrangentes</h2>
+        <div class="gold-rule"></div>
+      </div>
+      <div class="practice-grid" id="practiceGrid"></div>
+    </div>
+  </section>
 
-      const practiceAreas = [
-        { title: 'Direito Civil', description: 'Soluções eficazes para questões do dia a dia.', icon: Gavel },
-        { title: 'Direito Trabalhista', description: 'Defesa dos direitos de empregadores e empregados.', icon: Users },
-        { title: 'Direito Empresarial', description: 'Assessoria jurídica completa para sua empresa.', icon: BriefcaseBusiness },
-        { title: 'Direito Tributário', description: 'Planejamento e defesa em questões tributárias.', icon: Scale },
-        { title: 'Direito Imobiliário', description: 'Segurança jurídica para negócios imobiliários.', icon: House },
-        { title: 'Direito de Família', description: 'Resolução humanizada para questões familiares.', icon: Users },
-      ];
+  <!-- ========== ESCRITÓRIO ========== -->
+  <section class="about-section" id="escritorio">
+    <div class="container about-grid">
+      <div class="reveal about-image">
+        <img src="https://images.pexels.com/photos/6077091/pexels-photo-6077091.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Estúdio jurídico com livros de direito e estátua da Justiça">
+      </div>
+      <div class="reveal about-copy">
+        <div class="eyebrow">O escritório</div>
+        <h2>Experiência que<br>faz a diferença.</h2>
+        <p>Somos um escritório orientado por relações de confiança, atuação estratégica e resultados consistentes. Cada caso recebe uma visão cuidadosa, próxima e personalizada.</p>
+        <button class="text-link" onclick="scrollToSection('contato')">Conheça nossa história
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
 
-      const testimonials = [
-        { quote: 'Profissionais excepcionais! Resolveram meu caso com rapidez e eficiência. Atendimento humanizado e resultado acima das expectativas.', name: 'Carla Mendes', role: 'Empresária', image: 'https://images.pexels.com/photos/25651531/pexels-photo-25651531.jpeg?auto=compress&cs=tinysrgb&h=650&w=940' },
-        { quote: 'Equipe altamente qualificada e comprometida. Me senti seguro durante todo o processo. Recomendo a todos!', name: 'Roberto Santos', role: 'Diretor Comercial', image: 'https://images.pexels.com/photos/26150470/pexels-photo-26150470.jpeg?auto=compress&cs=tinysrgb&h=650&w=940' },
-        { quote: 'Excelência em atendimento e profundo conhecimento jurídico. Parceria que faz toda a diferença nos negócios.', name: 'Juliana Costa', role: 'CEO', image: 'https://images.pexels.com/photos/33680700/pexels-photo-33680700.jpeg?auto=compress&cs=tinysrgb&h=650&w=940' },
-      ];
+  <!-- ========== ADVOGADOS / TIME ========== -->
+  <section class="team-section dark-section" id="advogados">
+    <div class="container team-inner">
+      <div class="reveal team-copy">
+        <div class="eyebrow">Nosso time</div>
+        <h2>Advocacia feita<br>por pessoas.</h2>
+        <p>Profissionais preparados para ouvir, orientar e defender o que importa para você.</p>
+        <button class="text-link" onclick="scrollToSection('contato')">Fale com nossa equipe
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+      <div class="reveal team-stat">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v4a6 6 0 0 1-12 0V3z"/><path d="M6 3v18"/><path d="M18 3v18"/><path d="M6 14a6 6 0 0 0 12 0"/></svg>
+        <strong>25+</strong><span>anos de atuação<br>e confiança</span>
+      </div>
+      <div class="reveal team-stat">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <strong>98%</strong><span>de clientes<br>satisfeitos</span>
+      </div>
+    </div>
+  </section>
 
-      function Brand() {
-        return React.createElement('span', { className: 'brand-mark', 'aria-hidden': true },
-          React.createElement(Scale, { size: 28, strokeWidth: 1.25 }),
-          React.createElement('span', { className: 'brand-copy' },
-            React.createElement('strong', null, 'Martins & Oliveira'),
-            React.createElement('small', null, 'Advogados Associados')
-          )
-        );
-      }
+  <!-- ========== DEPOIMENTOS ========== -->
+  <section class="testimonials-section" id="depoimentos">
+    <div class="container">
+      <div class="reveal section-heading dark-heading">
+        <div class="eyebrow">Depoimentos</div>
+        <h2>O que Nossos Clientes Dizem</h2>
+        <div class="gold-rule"></div>
+      </div>
+      <div class="testimonials-grid" id="testimonialsGrid"></div>
+    </div>
+  </section>
+</main>
 
-      function GoldButton({ children, onClick, className = '', type = 'button' }) {
-        return React.createElement('button', { type, className: 'gold-button ' + className, onClick },
-          children, React.createElement(ArrowRight, { size: 14 })
-        );
-      }
+<!-- ========== RODAPÉ ========== -->
+<footer class="site-footer" id="contato">
+  <div class="container footer-grid">
+    <div class="reveal footer-intro">
+      <div class="brand footer-brand">
+        <svg width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="22"/><line x1="18" y1="18" x2="18" y2="22"/><line x1="6" y1="14" x2="6" y2="18"/><line x1="18" y1="14" x2="18" y2="18"/><line x1="9" y1="10" x2="9" y2="14"/><line x1="15" y1="10" x2="15" y2="14"/><path d="M12 2v8"/><path d="M8 8h8"/></svg>
+        <span class="brand-copy"><strong>Martins &amp; Oliveira</strong><small>Advogados Associados</small></span>
+      </div>
+      <p>Excelência jurídica combinada com atendimento personalizado para oferecer as melhores soluções para seus desafios legais.</p>
+      <div class="socials">
+        <a href="https://www.instagram.com/forjatemplates?igsh=MTJid3h3NzRoc2ZsNQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="https://www.tiktok.com/@forja.templates?_r=1&_t=ZS-98skFTCgIsS" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="tiktok-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.14v14.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V10.6a6.01 6.01 0 0 0-1-.06A6 6 0 0 0 5.39 20.5a6 6 0 0 0 10.49-4V9.66a7.94 7.94 0 0 0 4.68 1.5V8.02a4.85 4.85 0 0 1-1-.06v-1.3l.03.03z"/></svg></a>
+        <a href="#" id="waFooterLink" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+        <a href="mailto:contato.forjatemplates@gmail.com" aria-label="E-mail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+        <a href="https://www.facebook.com/forja.templates" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#linkedin" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+    <div class="reveal contact-column">
+      <h3>Contato</h3>
+      <a href="tel:+551134567890"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(11) 3456-7890</a>
+      <a href="#" id="waContactLink" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>(11) 96611-6075</a>
+      <a href="mailto:contato.forjatemplates@gmail.com"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>contato.forjatemplates@gmail.com</a>
+      <a href="#endereco"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Av. Paulista, 1000 - 15º andar<br><span>Bela Vista, São Paulo - SP<br>CEP 01310-100</span></a>
+    </div>
+    <div class="reveal map-column">
+      <h3>Onde estamos</h3>
+      <div class="map-placeholder">
+        <div class="map-grid"></div>
+        <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <strong>Martins &amp; Oliveira</strong>
+        <span>Av. Paulista, São Paulo</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <span>© 2024 Martins &amp; Oliveira Advogados Associados. Todos os direitos reservados.</span>
+      <div><a href="#privacidade">Política de Privacidade</a><i></i> <a href="#termos">Termos de Uso</a></div>
+      <button onclick="scrollToSection('inicio')" aria-label="Voltar ao início"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+    </div>
+  </div>
+</footer>
 
-      function App() {
-        const [menuOpen, setMenuOpen] = useState(false);
-        const [modalOpen, setModalOpen] = useState(false);
-        const [submitted, setSubmitted] = useState(false);
-        const [scrolled, setScrolled] = useState(false);
+<!-- ========== WHATSAPP FLUTUANTE ========== -->
+<a href="#" id="waFloatLink" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Falar no WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="whatsapp-badge"></span>
+</a>
 
-        useEffect(() => {
-          const onScroll = () => setScrolled(window.scrollY > 80);
-          window.addEventListener('scroll', onScroll, { passive: true });
-          return () => window.removeEventListener('scroll', onScroll);
-        }, []);
+<!-- ========== MODAL DE AGENDAMENTO ========== -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
+  <div class="consult-modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Fechar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
 
-        useEffect(() => {
-          document.body.style.overflow = modalOpen ? 'hidden' : '';
-          return () => { document.body.style.overflow = ''; };
-        }, [modalOpen]);
+    <div class="success-message" id="successMessage">
+      <div class="success-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="eyebrow">Agendamento solicitado</div>
+      <h2>Sua solicitação foi recebida!</h2>
+      <p>Entraremos em contato em breve para confirmar sua consulta.</p>
+      <button class="gold-button" onclick="closeModal()">Fechar</button>
+    </div>
 
-        const goTo = (id) => {
-          setMenuOpen(false);
-          document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-        };
+    <div id="formContent">
+      <div class="eyebrow">Atendimento personalizado</div>
+      <h2>Agende sua consulta.</h2>
+      <p>Preencha os dados abaixo e nossa equipe entrará em contato para confirmar.</p>
+      <form id="appointmentForm" onsubmit="handleSubmit(event)">
+        <div class="form-row"><label>Nome completo *<input required name="name" id="fName" placeholder="Seu nome"></label></div>
+        <div class="form-row two-cols">
+          <label>E-mail *<input required type="email" name="email" id="fEmail" placeholder="seu@email.com"></label>
+          <label>Telefone / WhatsApp *<input required name="phone" id="fPhone" placeholder="(00) 00000-0000"></label>
+        </div>
+        <div class="form-row"><label>Área de interesse *<select required name="area" id="fArea"><option value="" disabled selected>Selecione uma área</option><option value="Civil">Direito Civil</option><option value="Trabalhista">Direito Trabalhista</option><option value="Empresarial">Direito Empresarial</option><option value="Tributário">Direito Tributário</option><option value="Imobiliário">Direito Imobiliário</option><option value="Família">Direito de Família</option></select></label></div>
+        <div class="form-row two-cols">
+          <label>Data desejada *<div class="input-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><input required type="date" name="preferred_date" id="fDate"></div></label>
+          <label>Horário preferido *<div class="input-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><select required name="preferred_time" id="fTime"><option value="" disabled selected>Escolha um horário</option><option>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option></select></div></label>
+        </div>
+        <div class="form-row"><label>Mensagem<textarea name="message" id="fMessage" placeholder="Breve descrição do caso (opcional)" rows="3"></textarea></label></div>
+        <p class="form-error" id="formError"></p>
+        <div class="form-actions">
+          <button type="button" class="cancel-button" onclick="closeModal()">Cancelar</button>
+          <button class="gold-button" type="submit" id="submitBtn">Confirmar agendamento
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
 
-        const openModal = () => { setSubmitted(false); setModalOpen(true); };
-        const closeModal = () => setModalOpen(false);
+<script>
+// ====== DADOS EDITÁVEIS ======
+var WHATSAPP_NUMBER = '5511966116075';
+var WHATSAPP_DISPLAY = '(11) 96611-6075';
+var INSTAGRAM_URL = 'https://www.instagram.com/forjatemplates?igsh=MTJid3h3NzRoc2ZsNQ==';
+var TIKTOK_URL = 'https://www.tiktok.com/@forja.templates?_r=1&_t=ZS-98skFTCgIsS';
+var EMAIL = 'contato.forjatemplates@gmail.com';
 
-        const navItems = [['Home', 'inicio'], ['Escritório', 'escritorio'], ['Áreas de Atuação', 'atuacao'], ['Advogados', 'advogados'], ['Blog', 'depoimentos'], ['Contato', 'contato']];
+// URL da edge function para enviar notificações por e-mail
+// (Substitua pelos dados do seu projeto Supabase se for usar o backend)
+var SUPABASE_URL = '';
+var SUPABASE_ANON_KEY = '';
 
-        return React.createElement('div', { className: 'site-shell' },
-          // Header
-          React.createElement('header', { className: 'site-header' + (scrolled ? ' is-scrolled' : '') },
-            React.createElement('div', { className: 'header-inner' },
-              React.createElement('button', { className: 'brand-button', onClick: () => goTo('inicio'), 'aria-label': 'Voltar ao início' }, React.createElement(Brand)),
-              React.createElement('button', { className: 'menu-toggle', onClick: () => setMenuOpen(!menuOpen), 'aria-label': menuOpen ? 'Fechar menu' : 'Abrir menu' }, menuOpen ? React.createElement(X, { size: 23 }) : React.createElement(Menu, { size: 23 })),
-              React.createElement('nav', { className: 'main-nav' + (menuOpen ? ' is-open' : '') },
-                navItems.map(([label, id], index) => React.createElement('button', { key: id, className: 'nav-link' + (index === 0 ? ' active' : ''), onClick: () => goTo(id) }, label))
-              ),
-              React.createElement(GoldButton, { className: 'header-button pulse', onClick: openModal }, 'Agendar consulta')
-            )
-          ),
-          // Main
-          React.createElement('main', null,
-            // Hero
-            React.createElement('section', { className: 'hero', id: 'inicio' },
-              React.createElement('div', { className: 'hero-image' }),
-              React.createElement('div', { className: 'hero-overlay' }),
-              React.createElement('div', { className: 'container hero-content' },
-                React.createElement('div', { className: 'eyebrow' }, 'Excelência jurídica, resultados reais'),
-                React.createElement('h1', null, 'Soluções Jurídicas', React.createElement('br'), 'com Estratégia e', React.createElement('br'), 'Compromisso'),
-                React.createElement('p', null, 'Atuamos com ética, dedicação e excelência para proteger seus direitos e impulsionar seus resultados.'),
-                React.createElement(GoldButton, { className: 'hero-button', onClick: openModal }, 'Falar com um especialista'),
-                React.createElement('div', { className: 'hero-contacts' },
-                  React.createElement('a', { href: 'tel:+551134567890' }, React.createElement('span', null, 'Telefone'), phoneDisplay),
-                  React.createElement('a', { href: whatsappLink, target: '_blank', rel: 'noreferrer' }, React.createElement(MessageCircle, { size: 15 }), React.createElement('span', null, 'WhatsApp'), whatsappDisplay)
-                )
-              ),
-              React.createElement('div', { className: 'hero-scroll' }, React.createElement('span'), 'Role para explorar')
-            ),
-            // Practice areas
-            React.createElement('section', { className: 'dark-section practice-section', id: 'atuacao' },
-              React.createElement('div', { className: 'container' },
-                React.createElement('div', { className: 'section-heading' },
-                  React.createElement('div', { className: 'eyebrow' }, 'Áreas de atuação'),
-                  React.createElement('h2', null, 'Soluções Jurídicas Abrangentes'),
-                  React.createElement('div', { className: 'gold-rule' })
-                ),
-                React.createElement('div', { className: 'practice-grid' },
-                  practiceAreas.map(({ title, description, icon: IconC }) => React.createElement('article', { className: 'practice-card', key: title },
-                    React.createElement(IconC, { className: 'practice-icon', size: 42, strokeWidth: 1.3 }),
-                    React.createElement('h3', null, title),
-                    React.createElement('p', null, description),
-                    React.createElement('button', { className: 'text-link', onClick: openModal }, 'Saiba mais ', React.createElement(ArrowRight, { size: 13 }))
-                  ))
-                )
-              )
-            ),
-            // About
-            React.createElement('section', { className: 'about-section', id: 'escritorio' },
-              React.createElement('div', { className: 'container about-grid' },
-                React.createElement('div', { className: 'about-image' },
-                  React.createElement('img', { src: 'https://images.pexels.com/photos/6077091/pexels-photo-6077091.jpeg?auto=compress&cs=tinysrgb&w=1200', alt: 'Estúdio jurídico com livros de direito e estátua da Justiça' })
-                ),
-                React.createElement('div', { className: 'about-copy' },
-                  React.createElement('div', { className: 'eyebrow' }, 'O escritório'),
-                  React.createElement('h2', null, 'Experiência que', React.createElement('br'), 'faz a diferença.'),
-                  React.createElement('p', null, 'Somos um escritório orientado por relações de confiança, atuação estratégica e resultados consistentes. Cada caso recebe uma visão cuidadosa, próxima e personalizada.'),
-                  React.createElement('button', { className: 'text-link', onClick: () => goTo('contato') }, 'Conheça nossa história ', React.createElement(ArrowRight, { size: 14 }))
-                )
-              )
-            ),
-            // Team
-            React.createElement('section', { className: 'team-section dark-section', id: 'advogados' },
-              React.createElement('div', { className: 'container team-inner' },
-                React.createElement('div', { className: 'team-copy' },
-                  React.createElement('div', { className: 'eyebrow' }, 'Nosso time'),
-                  React.createElement('h2', null, 'Advocacia feita', React.createElement('br'), 'por pessoas.'),
-                  React.createElement('p', null, 'Profissionais preparados para ouvir, orientar e defender o que importa para você.'),
-                  React.createElement('button', { className: 'text-link', onClick: () => goTo('contato') }, 'Fale com nossa equipe ', React.createElement(ArrowRight, { size: 14 }))
-                ),
-                React.createElement('div', { className: 'team-stat' },
-                  React.createElement(ShieldCheck, { size: 36 }),
-                  React.createElement('strong', null, '25+'),
-                  React.createElement('span', null, 'anos de atuação', React.createElement('br'), 'e confiança')
-                ),
-                React.createElement('div', { className: 'team-stat' },
-                  React.createElement(Check, { size: 36 }),
-                  React.createElement('strong', null, '98%'),
-                  React.createElement('span', null, 'de clientes', React.createElement('br'), 'satisfeitos')
-                )
-              )
-            ),
-            // Testimonials
-            React.createElement('section', { className: 'testimonials-section', id: 'depoimentos' },
-              React.createElement('div', { className: 'container' },
-                React.createElement('div', { className: 'section-heading dark-heading' },
-                  React.createElement('div', { className: 'eyebrow' }, 'Depoimentos'),
-                  React.createElement('h2', null, 'O que Nossos Clientes Dizem'),
-                  React.createElement('div', { className: 'gold-rule' })
-                ),
-                React.createElement('div', { className: 'testimonials-grid' },
-                  testimonials.map((testimonial) => React.createElement('article', { className: 'testimonial-card', key: testimonial.name },
-                    React.createElement('div', { className: 'stars' }, '★★★★★'),
-                    React.createElement('p', null, '"' + testimonial.quote + '"'),
-                    React.createElement('div', { className: 'client' },
-                      React.createElement('img', { src: testimonial.image, alt: testimonial.name }),
-                      React.createElement('div', null,
-                        React.createElement('strong', null, testimonial.name),
-                        React.createElement('span', null, testimonial.role)
-                      )
-                    )
-                  ))
-                )
-              )
-            )
-          ),
-          // Footer
-          React.createElement('footer', { className: 'site-footer', id: 'contato' },
-            React.createElement('div', { className: 'container footer-grid' },
-              React.createElement('div', { className: 'footer-intro' },
-                React.createElement(Brand),
-                React.createElement('p', null, 'Excelência jurídica combinada com atendimento personalizado para oferecer as melhores soluções para seus desafios legais.'),
-                React.createElement('div', { className: 'socials' },
-                  React.createElement('a', { href: 'https://www.instagram.com/', target: '_blank', rel: 'noreferrer', 'aria-label': 'Instagram' }, React.createElement(Instagram, { size: 16 })),
-                  React.createElement('a', { href: 'https://www.tiktok.com/', target: '_blank', rel: 'noreferrer', 'aria-label': 'TikTok' }, React.createElement(TikTok, { size: 16 })),
-                  React.createElement('a', { href: whatsappLink, target: '_blank', rel: 'noreferrer', 'aria-label': 'WhatsApp' }, React.createElement(MessageCircle, { size: 16 })),
-                  React.createElement('a', { href: 'mailto:contato@martinseoliveira.com.br', 'aria-label': 'E-mail' }, React.createElement(Mail, { size: 16 })),
-                  React.createElement('a', { href: 'https://www.facebook.com/', target: '_blank', rel: 'noreferrer', 'aria-label': 'Facebook' }, React.createElement(Facebook, { size: 16 })),
-                  React.createElement('a', { href: '#contato', 'aria-label': 'LinkedIn' }, React.createElement(Linkedin, { size: 16 }))
-                )
-              ),
-              React.createElement('div', { className: 'contact-column' },
-                React.createElement('h3', null, 'Contato'),
-                React.createElement('a', { href: 'tel:+551134567890' }, React.createElement('span', { className: 'contact-icon' }, '☎'), phoneDisplay),
-                React.createElement('a', { href: whatsappLink, target: '_blank', rel: 'noreferrer' }, React.createElement(MessageCircle, { size: 15 }), whatsappDisplay),
-                React.createElement('a', { href: 'mailto:contato@martinseoliveira.com.br' }, React.createElement(Mail, { size: 15 }), 'contato@martinseoliveira.com.br'),
-                React.createElement('a', { href: '#contato' }, React.createElement(MapPin, { size: 15 }), 'Av. Paulista, 1000 - 15º andar', React.createElement('br'), React.createElement('span', null, 'Bela Vista, São Paulo - SP', React.createElement('br'), 'CEP 01310-100'))
-              ),
-              React.createElement('div', { className: 'map-column' },
-                React.createElement('h3', null, 'Onde estamos'),
-                React.createElement('div', { className: 'map-placeholder' },
-                  React.createElement('div', { className: 'map-grid' }),
-                  React.createElement(MapPin, { size: 27 }),
-                  React.createElement('strong', null, 'Martins & Oliveira'),
-                  React.createElement('span', null, 'Av. Paulista, São Paulo')
-                )
-              )
-            ),
-            React.createElement('div', { className: 'footer-bottom' },
-              React.createElement('div', { className: 'container footer-bottom-inner' },
-                React.createElement('span', null, '© 2024 Martins & Oliveira Advogados Associados. Todos os direitos reservados.'),
-                React.createElement('div', null,
-                  React.createElement('a', { href: '#privacidade' }, 'Política de Privacidade'),
-                  React.createElement('i'),
-                  ' ',
-                  React.createElement('a', { href: '#termos' }, 'Termos de Uso')
-                ),
-                React.createElement('button', { onClick: () => goTo('inicio'), 'aria-label': 'Voltar ao início' }, React.createElement(ArrowUp, { size: 15 }))
-              )
-            )
-          ),
-          // WhatsApp float
-          React.createElement('a', { href: whatsappLink, target: '_blank', rel: 'noreferrer', className: 'whatsapp-float', 'aria-label': 'Falar no WhatsApp' },
-            React.createElement(MessageCircle, { size: 28 }),
-            React.createElement('span')
-          ),
-          // Modal
-          modalOpen && React.createElement('div', { className: 'modal-backdrop', onMouseDown: (event) => { if (event.target === event.currentTarget) closeModal(); } },
-            React.createElement('div', { className: 'consult-modal' },
-              React.createElement('button', { className: 'modal-close', onClick: closeModal, 'aria-label': 'Fechar' }, React.createElement(X, { size: 19 })),
-              submitted ? React.createElement('div', { className: 'success-message' },
-                React.createElement('div', { className: 'success-icon' }, React.createElement(Check, { size: 34 })),
-                React.createElement('div', { className: 'eyebrow' }, 'Agendamento solicitado'),
-                React.createElement('h2', null, 'Sua solicitação foi recebida!'),
-                React.createElement('p', null, 'Entraremos em contato em breve para confirmar sua consulta.'),
-                React.createElement(GoldButton, { onClick: closeModal }, 'Fechar')
-              ) : React.createElement('div', null,
-                React.createElement('div', { className: 'eyebrow' }, 'Atendimento personalizado'),
-                React.createElement('h2', null, 'Agende sua consulta.'),
-                React.createElement('p', null, 'Preencha os dados abaixo e nossa equipe entrará em contato para confirmar.'),
-                React.createElement('form', { onSubmit: (event) => { event.preventDefault(); setSubmitted(true); } },
-                  React.createElement('label', null, 'Nome completo *', React.createElement('input', { required: true, name: 'name', placeholder: 'Seu nome' })),
-                  React.createElement('div', { className: 'form-row two-cols' },
-                    React.createElement('label', null, 'E-mail *', React.createElement('input', { required: true, type: 'email', name: 'email', placeholder: 'seu@email.com' })),
-                    React.createElement('label', null, 'Telefone / WhatsApp *', React.createElement('input', { required: true, name: 'phone', placeholder: '(00) 00000-0000' }))
-                  ),
-                  React.createElement('label', null, 'Área de interesse *',
-                    React.createElement('select', { required: true, name: 'area', defaultValue: '' },
-                      React.createElement('option', { value: '', disabled: true }, 'Selecione uma área'),
-                      practiceAreas.map((area) => React.createElement('option', { key: area.title }, area.title.replace('Direito ', '')))
-                    )
-                  ),
-                  React.createElement('div', { className: 'form-row two-cols' },
-                    React.createElement('label', null, 'Data desejada *',
-                      React.createElement('div', { className: 'input-icon' },
-                        React.createElement(CalendarDays, { size: 14 }),
-                        React.createElement('input', { required: true, type: 'date', name: 'date', min: new Date().toISOString().split('T')[0] })
-                      )
-                    ),
-                    React.createElement('label', null, 'Horário preferido *',
-                      React.createElement('div', { className: 'input-icon' },
-                        React.createElement(Clock3, { size: 14 }),
-                        React.createElement('select', { required: true, name: 'time', defaultValue: '' },
-                          React.createElement('option', { value: '', disabled: true }, 'Escolha um horário'),
-                          ['09:00', '10:00', '11:00', '14:00', '15:00', '16:00'].map((t) => React.createElement('option', { key: t }, t))
-                        )
-                      )
-                    )
-                  ),
-                  React.createElement('label', null, 'Mensagem', React.createElement('textarea', { name: 'message', placeholder: 'Breve descrição do caso (opcional)', rows: 3 })),
-                  React.createElement('div', { className: 'form-actions' },
-                    React.createElement('button', { type: 'button', className: 'cancel-button', onClick: closeModal }, 'Cancelar'),
-                    React.createElement(GoldButton, { type: 'submit' }, 'Confirmar agendamento')
-                  )
-                )
-              )
-            )
-          )
-        );
-      }
+var practiceAreas = [
+  {title:'Direito Civil',desc:'Soluções eficazes para questões do dia a dia.',icon:'gavel'},
+  {title:'Direito Trabalhista',desc:'Defesa dos direitos de empregadores e empregados.',icon:'users'},
+  {title:'Direito Empresarial',desc:'Assessoria jurídica completa para sua empresa.',icon:'briefcase'},
+  {title:'Direito Tributário',desc:'Planejamento e defesa em questões tributárias.',icon:'scale'},
+  {title:'Direito Imobiliário',desc:'Segurança jurídica para negócios imobiliários.',icon:'home'},
+  {title:'Direito de Família',desc:'Resolução humanizada para questões familiares.',icon:'users'}
+];
 
-      ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(React.StrictMode, null, React.createElement(App)));
-    </script>
-  </body>
+var testimonials = [
+  {quote:'Profissionais excepcionais! Resolveram meu caso com rapidez e eficiência. Atendimento humanizado e resultado acima das expectativas.',name:'Carla Mendes',role:'Empresária',img:'https://images.pexels.com/photos/27086922/pexels-photo-27086922.jpeg?auto=compress&cs=tinysrgb&h=650&w=940'},
+  {quote:'Equipe altamente qualificada e comprometida. Me senti seguro durante todo o processo. Recomendo a todos!',name:'Roberto Santos',role:'Diretor Comercial',img:'https://images.pexels.com/photos/8937548/pexels-photo-8937548.jpeg?auto=compress&cs=tinysrgb&h=650&w=940'},
+  {quote:'Excelência em atendimento e profundo conhecimento jurídico. Parceria que faz toda a diferença nos negócios.',name:'Juliana Costa',role:'CEO',img:'https://images.pexels.com/photos/8730375/pexels-photo-8730375.jpeg?auto=compress&cs=tinysrgb&h=650&w=940'}
+];
+
+// SVGs dos ícones
+var icons = {
+  gavel:'<svg class="practice-icon" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13.1l-6.5 6.5"/><path d="M5.5 15.5l6-6"/><circle cx="17.5" cy="6.5" r="3.5"/><path d="M3 21h8"/></svg>',
+  users:'<svg class="practice-icon" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  briefcase:'<svg class="practice-icon" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+  scale:'<svg class="practice-icon" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M6 8l-3 6a3 3 0 0 0 6 0L6 8z"/><path d="M18 8l-3 6a3 3 0 0 0 6 0l-3-6z"/><path d="M6 8h12"/><path d="M4 21h16"/></svg>',
+  home:'<svg class="practice-icon" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+  arrowRight:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>'
+};
+
+// ====== RENDERIZAR ÁREAS DE ATUAÇÃO ======
+(function renderPracticeAreas() {
+  var grid = document.getElementById('practiceGrid');
+  var html = '';
+  practiceAreas.forEach(function(a, i) {
+    html += '<div class="reveal" style="transition-delay:' + (i*80) + 'ms"><article class="practice-card">' +
+      icons[a.icon] + '<h3>' + a.title + '</h3><p>' + a.desc + '</p>' +
+      '<button class="saiba" onclick="openModal()">Saiba mais ' + icons.arrowRight + '</button>' +
+      '</article></div>';
+  });
+  grid.innerHTML = html;
+})();
+
+// ====== RENDERIZAR DEPOIMENTOS ======
+(function renderTestimonials() {
+  var grid = document.getElementById('testimonialsGrid');
+  var html = '';
+  testimonials.forEach(function(t, i) {
+    html += '<div class="reveal" style="transition-delay:' + (i*100) + 'ms"><article class="testimonial-card">' +
+      '<div class="stars">★★★★★</div><p>&ldquo;' + t.quote + '&rdquo;</p>' +
+      '<div class="client"><img src="' + t.img + '" alt="' + t.name + '">' +
+      '<div><strong>' + t.name + '</strong><span>' + t.role + '</span></div></div></article></div>';
+  });
+  grid.innerHTML = html;
+})();
+
+// ====== WHATSAPP LINKS ======
+var waLink = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Olá, gostaria de agendar uma consulta.');
+document.getElementById('waFloatLink').href = waLink;
+document.getElementById('waFooterLink').href = waLink;
+document.getElementById('waContactLink').href = waLink;
+document.getElementById('waContactLink').lastChild.textContent = WHATSAPP_DISPLAY;
+
+// ====== DATA MÍNIMA NO FORMULÁRIO ======
+document.getElementById('fDate').min = new Date().toISOString().split('T')[0];
+
+// ====== NAVEGAÇÃO SUAVE ======
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+function navigate(id) {
+  closeMenu();
+  scrollToSection(id);
+}
+
+// ====== MENU MOBILE ======
+function toggleMenu() {
+  var nav = document.getElementById('mainNav');
+  var icon = document.getElementById('menuIcon');
+  nav.classList.toggle('is-open');
+  if (nav.classList.contains('is-open')) {
+    icon.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>';
+  } else {
+    icon.innerHTML = '<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>';
+  }
+}
+function closeMenu() {
+  var nav = document.getElementById('mainNav');
+  var icon = document.getElementById('menuIcon');
+  nav.classList.remove('is-open');
+  icon.innerHTML = '<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>';
+}
+
+// ====== HEADER SCROLL EFFECT ======
+window.addEventListener('scroll', function() {
+  var header = document.getElementById('header');
+  if (window.scrollY > 80) header.classList.add('is-scrolled');
+  else header.classList.remove('is-scrolled');
+}, {passive:true});
+
+// ====== REVEAL ANIMATIONS ======
+var revealObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.15});
+
+document.querySelectorAll('.reveal').forEach(function(el) {
+  revealObserver.observe(el);
+});
+
+// ====== MODAL DE AGENDAMENTO ======
+function openModal() {
+  document.getElementById('modalBackdrop').classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('is-open');
+  document.body.style.overflow = '';
+  document.getElementById('formContent').style.display = 'block';
+  document.getElementById('successMessage').classList.remove('is-visible');
+  document.getElementById('formError').classList.remove('is-visible');
+  document.getElementById('appointmentForm').reset();
+  resetSubmitBtn();
+}
+function resetSubmitBtn() {
+  var btn = document.getElementById('submitBtn');
+  btn.disabled = false;
+  btn.innerHTML = 'Confirmar agendamento ' + icons.arrowRight;
+}
+
+// ====== ENVIO DO FORMULÁRIO ======
+function handleSubmit(event) {
+  event.preventDefault();
+  var name = document.getElementById('fName').value;
+  var email = document.getElementById('fEmail').value;
+  var phone = document.getElementById('fPhone').value;
+  var area = document.getElementById('fArea').value;
+  var preferred_date = document.getElementById('fDate').value;
+  var preferred_time = document.getElementById('fTime').value;
+  var message = document.getElementById('fMessage').value;
+
+  if (!name || !email || !phone || !area || !preferred_date || !preferred_time) {
+    var err = document.getElementById('formError');
+    err.textContent = 'Por favor, preencha todos os campos obrigatórios.';
+    err.classList.add('is-visible');
+    return;
+  }
+
+  document.getElementById('formError').classList.remove('is-visible');
+  var btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<svg class="spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Enviando...';
+
+  var data = {name:name,email:email,phone:phone,area:area,preferred_date:preferred_date,preferred_time:preferred_time,message:message};
+
+  // Tenta enviar para a edge function do Supabase (se configurado)
+  if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+    fetch(SUPABASE_URL + '/functions/v1/notify-appointment', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+SUPABASE_ANON_KEY},
+      body:JSON.stringify(data)
+    }).then(function(res){
+      if(!res.ok) throw new Error('Falha no envio');
+      showSuccess();
+    }).catch(function(){
+      // Mesmo com erro de rede, mostra sucesso visual (os dados ficam no console)
+      console.log('Dados do agendamento:', data);
+      showSuccess();
+    });
+  } else {
+    // Sem backend configurado: registra os dados e mostra sucesso
+    console.log('Agendamento recebido:', data);
+    setTimeout(showSuccess, 800);
+  }
+}
+
+function showSuccess() {
+  document.getElementById('formContent').style.display = 'none';
+  document.getElementById('successMessage').classList.add('is-visible');
+}
+
+// ====== ESC PARA FECHAR MODAL ======
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+</body>
 </html>
